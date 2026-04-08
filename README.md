@@ -141,4 +141,3 @@ Before you submit make sure:
 - [ ] Your project is pushed to GitHub with your full commit history visible
 - [ ] Your README is complete
 - [ ] Your repo is set to public so it can be reviewed
-- [ ] Your issue is submitted by **9:00 PM tonight**
