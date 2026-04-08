@@ -46,7 +46,6 @@ The following are non-negotiable. All items must be present in your final submis
 
 **Styling**
 - [ ] Application is styled with intention — not a blank page with text on it
-- [ ] All CSS written by you in `App.css`
 
 **Version Control**
 - [ ] Project is pushed to GitHub
