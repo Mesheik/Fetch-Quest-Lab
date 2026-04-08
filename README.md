@@ -79,7 +79,7 @@ A single commit with everything in it is not acceptable. Your commits should tel
 - Add README
 ```
 
-Commits like `final`, `done`, `fix stuff`, or one commit with everything in it are a sign that the work was not done incrementally. That will be reflected in your evaluation.
+Commits like `final`, `done`, `fix stuff`, or one commit with everything in it are a sign that the work was not done incrementally.
 
 ---
 
