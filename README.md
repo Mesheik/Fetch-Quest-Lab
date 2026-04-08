@@ -108,11 +108,6 @@ You will present your project in a small group. Come prepared to:
 
 **As an audience member you are not just watching.** For every presenter in your group you are required to ask at least one question and offer one piece of verbal feedback. This is not optional. Engaged, thoughtful participation in peer presentations is part of your evaluation.
 
-Good questions sound like:
-- "Why did you decide to structure it that way?"
-- "What would happen if you removed the dependency array?"
-- "How did you figure out which fields to pull from the API response?"
-
 There are no slides. Open your app, open your code, and be ready to talk about it.
 
 ---
