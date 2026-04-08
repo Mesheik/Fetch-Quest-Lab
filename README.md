@@ -1,3 +1,5 @@
+# Fetch Quest
+
 ## Overview
 
 You have completed the guided walkthrough for fetching data from an external API using React. You understand how `useEffect` works, how to manage a loading state, and how to display data returned from an API call.
@@ -5,6 +7,18 @@ You have completed the guided walkthrough for fetching data from an external API
 This assignment is the next step. You are going to build a React application independently using a public API of your choosing. There is no guide this time. You are expected to research, make decisions, and build on your own.
 
 This is how real development work happens.
+
+---
+
+## Research is Part of the Assignment
+
+You will run into things in this project that were not covered in the lab. That is intentional.
+
+Part of being a developer is knowing how to find answers — reading documentation, searching for examples, and figuring out how something works on your own before asking for help. You are expected to do that here.
+
+When you hit something unfamiliar your first move should be to look it up. Check the API documentation. Read the MDN docs. Search for examples. If you have spent real time researching and are still stuck, then ask your instructor.
+
+Getting comfortable with that process is just as important as the code you write.
 
 ---
 
@@ -78,6 +92,8 @@ Do not prompt an AI tool to build your application for you. If you cannot explai
 
 Use AI the way you would use documentation or a search engine — to understand something, look something up, or get unstuck on a specific problem. Do not use it to write your features for you.
 
+**At any point during the build your instructor may ask you to show your prompt history.** Be prepared for that. If your prompts look like "build me a weather app in React with a loading state and a button" that is a problem. If they look like "what does response.json() return" or "why would useEffect run twice" that is how you are supposed to be using it.
+
 If you are stuck, do some research first. If you are still stuck, ask your instructor.
 
 ---
@@ -90,6 +106,13 @@ You will present your project in a small group. Come prepared to:
 - Explain what your app does and which API you used
 - Walk through your code and explain your implementation — specifically `useEffect`, your fetch logic, and your loading state
 - Discuss one technical challenge you ran into and how you worked through it
+
+**As an audience member you are not just watching.** For every presenter in your group you are required to ask at least one question and offer one piece of verbal feedback. This is not optional. Engaged, thoughtful participation in peer presentations is part of your evaluation.
+
+Good questions sound like:
+- "Why did you decide to structure it that way?"
+- "What would happen if you removed the dependency array?"
+- "How did you figure out which fields to pull from the API response?"
 
 There are no slides. Open your app, open your code, and be ready to talk about it.
 
@@ -125,5 +148,3 @@ Before you submit make sure:
 - [ ] Your README is complete
 - [ ] Your repo is set to public so it can be reviewed
 - [ ] Your issue is submitted by **9:00 PM tonight**
-
----
