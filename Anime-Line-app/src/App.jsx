@@ -4,20 +4,36 @@ import './App.css'
 function App() {
   const [quote, setQuote] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   const fetchQuote = async () => {
     setLoading(true)
+    setError('')
 
     try {
       const response = await fetch('https://api.animechan.io/v1/quotes/random')
       const data = await response.json()
-      setQuote(data)
+
+      console.log(data)
+
+      if (data.status === 'error' || data.message) {
+        throw new Error(data.message || 'Failed to fetch quote')
+      }
+
+      setQuote(data.data)
     } catch (error) {
-      console.error('Error fetching quote:', error)
+      console.log('Error fetching quote:', error)
+      setError(error.message)
     } finally {
       setLoading(false)
     }
   }
+
+  const demoQuote = {
+  quote: 'A lesson without pain is meaningless.',
+  character: 'Edward Elric',
+  anime: 'Fullmetal Alchemist: Brotherhood',
+}
 
   useEffect(() => {
     fetchQuote()
@@ -33,15 +49,17 @@ function App() {
 
         <main className="quote-panel">
           {loading ? (
-            <p className="quote-text">Loading quote...</p>
+            <p className="loading-text">Loading quote...</p>
+          ) : error ? (
+            <p className="error-text">{error}</p>
           ) : (
             <>
-          <p className="quote-text">"{quote.quote}"</p>
+              <p className="quote-text">"{quote.quote}"</p>
 
-          <div className="quote-info">
-            <p className="character-name">{quote.character}</p>
-            <p className="anime-title">{quote.anime}</p>
-          </div>
+              <div className="quote-info">
+                <p className="character-name">{quote.character}</p>
+                <p className="anime-title">{quote.anime}</p>
+              </div>
             </>
           )}
         </main>
