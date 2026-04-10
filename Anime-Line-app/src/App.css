@@ -92,3 +92,10 @@ button:hover {
   background-color: #ffffff;
   color: #000000;
 }
+
+.loading-text {
+  font-size: 1.3rem;
+  text-align: center;
+  font-weight: bold;
+  padding: 2rem 0;
+}

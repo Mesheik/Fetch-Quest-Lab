@@ -1,6 +1,28 @@
+import { useEffect, useState } from 'react'
 import './App.css'
 
 function App() {
+  const [quote, setQuote] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  const fetchQuote = async () => {
+    setLoading(true)
+
+    try {
+      const response = await fetch('https://api.animechan.io/v1/quotes/random')
+      const data = await response.json()
+      setQuote(data)
+    } catch (error) {
+      console.error('Error fetching quote:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchQuote()
+  }, [])
+
   return (
     <div className="app">
       <div className="manga-page">
@@ -10,18 +32,22 @@ function App() {
         </header>
 
         <main className="quote-panel">
-          <p className="quote-text">
-            "Your anime quote will appear here."
-          </p>
+          {loading ? (
+            <p className="quote-text">Loading quote...</p>
+          ) : (
+            <>
+          <p className="quote-text">"{quote.quote}"</p>
 
           <div className="quote-info">
-            <p className="character-name">Character Name</p>
-            <p className="anime-title">Anime Title</p>
+            <p className="character-name">{quote.character}</p>
+            <p className="anime-title">{quote.anime}</p>
           </div>
+            </>
+          )}
         </main>
 
         <div className="button-area">
-          <button>Next Panel</button>
+          <button onClick={fetchQuote}>Next Panel</button>
         </div>
       </div>
     </div>
