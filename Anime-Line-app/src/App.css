@@ -6,7 +6,7 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #e9e9e9;
+  background-color: #dcdcdc;
 }
 
 .app {
@@ -19,11 +19,26 @@ body {
 
 .manga-page {
   width: 100%;
-  max-width: 700px;
-  background-color: #ffffff;
+  max-width: 760px;
+  background: #ffffff;
   border: 4px solid #000000;
-  padding: 2rem;
-  box-shadow: 10px 10px 0 #000000;
+  padding: 2.5rem;
+  box-shadow: 12px 12px 0 #000000;
+  position: relative;
+}
+
+/* Optional little manga corner label */
+.manga-page::before {
+  content: "MANGA PANEL";
+  position: absolute;
+  top: -18px;
+  left: 20px;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 .header {
@@ -32,7 +47,7 @@ body {
 }
 
 .header h1 {
-  font-size: 2.5rem;
+  font-size: 3rem;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -40,23 +55,44 @@ body {
 }
 
 .header p {
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: #333333;
 }
 
 .quote-panel {
   border: 4px solid #000000;
   padding: 2rem;
-  background-color: #f8f8f8;
   margin-bottom: 2rem;
+  background:
+    radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+  position: relative;
+}
+
+/* Small dramatic top bar */
+.quote-panel::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 12px;
+  background: repeating-linear-gradient(
+    45deg,
+    #000000,
+    #000000 8px,
+    #ffffff 8px,
+    #ffffff 16px
+  );
+  margin-bottom: 1.5rem;
 }
 
 .quote-text {
-  font-size: 1.5rem;
-  font-style: italic;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
+  font-size: 1.7rem;
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
   color: #111111;
+  text-align: center;
+  font-style: italic;
+  font-weight: 600;
 }
 
 .quote-info {
@@ -69,30 +105,13 @@ body {
 .character-name,
 .anime-title {
   border: 3px solid #000000;
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1rem;
   background-color: #ffffff;
   font-weight: bold;
-}
-
-.button-area {
-  display: flex;
-  justify-content: center;
-}
-
-button {
-  background-color: #000000;
-  color: #ffffff;
-  border: 3px solid #000000;
-  padding: 0.9rem 1.5rem;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  text-transform: uppercase;
-}
-
-button:hover {
-  background-color: #ffffff;
-  color: #000000;
+  color: #111111;
+  min-width: 180px;
+  text-align: center;
+  box-shadow: 4px 4px 0 #000000;
 }
 
 .loading-text {
@@ -104,9 +123,66 @@ button:hover {
 }
 
 .error-text {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   text-align: center;
   font-weight: bold;
   color: #111111;
-  padding: 2rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 2px dashed #000000;
+  padding: 0.75rem;
+  background-color: #f3f3f3;
+}
+
+.button-area {
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  background-color: #000000;
+  color: #ffffff;
+  border: 3px solid #000000;
+  padding: 1rem 1.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 5px 5px 0 #000000;
+}
+
+button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #000000;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+@media (max-width: 600px) {
+  .manga-page {
+    padding: 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+  }
+
+  .quote-text {
+    font-size: 1.3rem;
+  }
+
+  .quote-info {
+    flex-direction: column;
+  }
+
+  .character-name,
+  .anime-title {
+    width: 100%;
+  }
 }

@@ -6,6 +6,12 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  const demoQuote = {
+    quote: 'A lesson without pain is meaningless.',
+    character: 'Edward Elric',
+    anime: 'Fullmetal Alchemist: Brotherhood',
+  }
+
   const fetchQuote = async () => {
     setLoading(true)
     setError('')
@@ -16,8 +22,8 @@ function App() {
 
       console.log(data)
 
-      if (data.status === 'error' || data.message) {
-        throw new Error(data.message || 'Failed to fetch quote')
+      if (data.message) {
+        throw new Error(data.message)
       }
 
       setQuote(data.data)
@@ -29,15 +35,11 @@ function App() {
     }
   }
 
-  const demoQuote = {
-  quote: 'A lesson without pain is meaningless.',
-  character: 'Edward Elric',
-  anime: 'Fullmetal Alchemist: Brotherhood',
-}
-
   useEffect(() => {
     fetchQuote()
   }, [])
+
+  const displayedQuote = quote || demoQuote
 
   return (
     <div className="app">
@@ -50,15 +52,19 @@ function App() {
         <main className="quote-panel">
           {loading ? (
             <p className="loading-text">Loading quote...</p>
-          ) : error ? (
-            <p className="error-text">{error}</p>
           ) : (
             <>
-              <p className="quote-text">"{quote.quote}"</p>
+              {error && (
+                <p className="error-text">
+                  API limit reached right now. Showing demo quote for styling.
+                </p>
+              )}
+
+              <p className="quote-text">"{displayedQuote.quote}"</p>
 
               <div className="quote-info">
-                <p className="character-name">{quote.character}</p>
-                <p className="anime-title">{quote.anime}</p>
+                <p className="character-name">{displayedQuote.character}</p>
+                <p className="anime-title">{displayedQuote.anime}</p>
               </div>
             </>
           )}
