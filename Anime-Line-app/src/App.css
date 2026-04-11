@@ -297,3 +297,265 @@ button:active {
     font-size: 1.9rem;
   }
 }
+
+/* PAGE ENTRANCE */
+.page-enter {
+  animation: pageFadeIn 0.9s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* HEADER ANIMATION */
+.header h1 {
+  animation: titlePop 0.8s ease-out;
+}
+
+.header p {
+  animation: subtitleSlide 1s ease-out;
+}
+
+@keyframes titlePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-2deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes subtitleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PANEL REFRESH */
+.panel-refresh {
+  animation: panelRefresh 0.6s ease;
+}
+
+@keyframes panelRefresh {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* IMAGE HOVER */
+.image-frame {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.image-frame:hover {
+  transform: translate(-4px, -4px) rotate(-1deg);
+  box-shadow: 12px 12px 0 #e62429;
+}
+
+.character-image {
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.image-frame:hover .character-image {
+  transform: scale(1.05);
+  filter: contrast(1.08) saturate(1.1);
+}
+
+/* INFO BOX FLOAT-IN */
+.info-box {
+  animation: boxRise 0.8s ease;
+}
+
+@keyframes boxRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ALIAS HERO POP */
+.alias {
+  animation: aliasFlash 0.75s ease-out;
+}
+
+@keyframes aliasFlash {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(6px) scale(1.03);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* BUTTON ANIMATION */
+button {
+  animation: buttonBounceIn 0.9s ease-out;
+}
+
+@keyframes buttonBounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(25px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+button:hover {
+  animation: pulseGlow 0.8s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    box-shadow: 8px 8px 0 #111;
+  }
+  to {
+    box-shadow: 10px 10px 0 #111, 0 0 16px rgba(247, 209, 23, 0.5);
+  }
+}
+
+/* LOADING PULSE */
+.loading-text {
+  animation: loadingPulse 1s infinite ease-in-out;
+}
+
+@keyframes loadingPulse {
+  0% {
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+  50% {
+    opacity: 1;
+    letter-spacing: 2px;
+  }
+  100% {
+    opacity: 0.5;
+    letter-spacing: 1px;
+  }
+}
+
+.alignment {
+  font-weight: bold;
+  padding: 6px 10px;
+  display: inline-block;
+  border: 2px solid black;
+  margin-top: 6px;
+}
+
+.alignment.good {
+  background: #1e90ff;
+  color: white;
+}
+
+.alignment.bad {
+  background: #e62429;
+  color: white;
+}
+
+.alignment.neutral {
+  background: #777;
+  color: white;
+}
+
+.powers-text {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 40px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-row span {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.stat-bar {
+  height: 14px;
+  background: #ddd;
+  border: 2px solid #111;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e62429, #f7d117, #0b3d91);
+  transition: width 0.5s ease;
+}
+
+.alignment {
+  font-weight: 900;
+  padding: 0.45rem 0.7rem;
+  display: inline-block;
+  border: 3px solid #111;
+  margin-top: 0.35rem;
+  box-shadow: 3px 3px 0 #111;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.alignment.good {
+  background: #1e90ff;
+  color: white;
+}
+
+.alignment.bad {
+  background: #e62429;
+  color: white;
+}
+
+.alignment.neutral {
+  background: #777;
+  color: white;
+}
+
+.alignment.unknown {
+  background: #999;
+  color: white;
+}
