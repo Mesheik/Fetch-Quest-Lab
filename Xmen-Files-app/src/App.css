@@ -1,0 +1,299 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0b3d91 0%, #111111 45%, #e62429 100%);
+  overflow-x: hidden;
+  color: #111;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.comic-page {
+  width: 100%;
+  max-width: 950px;
+  background: linear-gradient(180deg, #fff8dc 0%, #f5ebc8 100%);
+  border: 6px solid #111;
+  padding: 2.5rem;
+  box-shadow: 16px 16px 0 #111;
+  position: relative;
+  overflow: hidden;
+}
+
+.comic-page::before {
+  content: "X-MEN FILE";
+  position: absolute;
+  top: 6px;
+  left: 24px;
+  background: #e62429;
+  color: #fff;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  border: 3px solid #111;
+  box-shadow: 4px 4px 0 #111;
+}
+
+.comic-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(11, 61, 145, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  padding-top: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #f7d117;
+  margin-bottom: 1rem;
+  -webkit-text-stroke: 2px #0b3d91;
+  text-shadow: 4px 4px 0 #e62429, 8px 8px 0 #111;
+}
+
+.header p {
+  font-size: 1.05rem;
+  color: #222;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  max-width: 600px;
+  margin: 0 auto; 
+}
+
+.character-panel {
+  border: 5px solid #111;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 8px 8px 0 #0b3d91;
+}
+
+.character-panel::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 14px;
+  background: repeating-linear-gradient(
+    45deg,
+    #e62429,
+    #e62429 10px,
+    #f7d117 10px,
+    #f7d117 20px,
+    #0b3d91 20px,
+    #0b3d91 30px,
+    #ffffff 30px,
+    #ffffff 40px
+  );
+  margin-bottom: 1.5rem;
+  border: 2px solid #111;
+}
+
+.card-top {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: start;
+}
+
+.image-frame {
+  border: 5px solid #111;
+  background: #fff;
+  box-shadow: 8px 8px 0 #e62429;
+  overflow: hidden;
+  position: relative;
+  min-height: 320px;
+}
+
+.image-frame::after {
+  content: "X";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: #f7d117;
+  color: #0b3d91;
+  border: 3px solid #111;
+  font-weight: 900;
+  font-size: 1.2rem;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.character-image {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  background: #d9d9d9;
+}
+
+.character-main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.alias {
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  color: #0b3d91;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 #f7d117, 4px 4px 0 #111;
+}
+
+.real-name,
+.affiliation {
+  border: 4px solid #111;
+  padding: 0.85rem 1rem;
+  font-weight: 900;
+  box-shadow: 5px 5px 0 #111;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.real-name {
+  background: #f7d117;
+  color: #111;
+}
+
+.affiliation {
+  background: #e62429;
+  color: #fff;
+}
+
+.info-box {
+  border: 4px solid #111;
+  background: #fff;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.info-box h3 {
+  display: inline-block;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  background: #0b3d91;
+  color: #fff;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid #111;
+  letter-spacing: 1px;
+}
+
+.info-box p {
+  line-height: 1.6;
+  color: #222;
+  font-weight: 600;
+}
+
+.loading-text {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  padding: 2rem 0;
+  text-transform: uppercase;
+  color: #0b3d91;
+}
+
+.error-text {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+  border: 3px dashed #111;
+  background: #fff1f1;
+  padding: 0.8rem;
+  margin-bottom: 1.25rem;
+  color: #b00020;
+}
+
+.button-area {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+button {
+  background: #e62429;
+  color: #fff;
+  border: 4px solid #111;
+  padding: 1rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 #111;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:hover {
+  background: #f7d117;
+  color: #0b3d91;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #111;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #111;
+}
+
+@media (max-width: 768px) {
+  .comic-page {
+    padding: 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 2.4rem;
+  }
+
+  .card-top {
+    grid-template-columns: 1fr;
+  }
+
+  .character-image,
+  .image-frame {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .alias {
+    font-size: 1.9rem;
+  }
+}
