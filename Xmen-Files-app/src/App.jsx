@@ -78,13 +78,19 @@ function App() {
     affiliation: 'X-Men',
   })
 
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
   const fetchRandomCharacter = async () => {
     setLoading(true)
     setError('')
     setAnimatePanel(true)
 
     try {
-      const response = await fetch('https://akabab.github.io/superhero-api/api/all.json')
+      const [response] = await Promise.all([
+        fetch('https://akabab.github.io/superhero-api/api/all.json'),
+        wait(600),
+      ])
+
       const data = await response.json()
 
       if (!response.ok || !Array.isArray(data) || data.length === 0) {
@@ -136,7 +142,7 @@ function App() {
       setCharacter(getFallbackCharacter())
     } finally {
       setLoading(false)
-      setTimeout(() => setAnimatePanel(false), 600)
+      setTimeout(() => setAnimatePanel(false), 650)
     }
   }
 
